@@ -24,6 +24,30 @@
           "value": "这个下界对任意允许的 n 和指数 k 统一约束三种算术函数幂乘积的循环比值。"
         }
       },
+      "review": {
+        "boundary_cases": "The target includes n = 2 and k = 1. It excludes n = 0, n = 1 and k = 0 exactly as the source does. Prime powers and composite n are included without an additional condition.",
+        "correspondence": {
+          "conclusion": "The three fractions retain their source numerators and complementary powered denominators. The lower bound keeps the coefficients 4, 1, 1 and denominator 2 times the sum of the two indicated powers.",
+          "correspondence": "Replacing the repeated function values by x, y and z and the real input by N gives the displayed source inequality term for term.",
+          "definitions": "Nat.totient counts coprime residues. The exact prime-radical quotient in the ψ definition recovers p_i^(a_i−1), and ArithmeticFunction.sigma 1 adds positive divisors. The three real casts are raised pointwise to k.",
+          "hypotheses": "Every integer n ≥ 2 and integer k ≥ 1 corresponds to one pair of natural numbers satisfying the two Lean antecedents, with the same values.",
+          "reviewer": "site-review-QpbeM3RI3hizceu3gaMfgklIxqXH08qpA8giwamJSYk",
+          "scope": "The registration covers the complete Conjecture 6 for all n ≥ 2 and k ≥ 1, with Theorem 4 cited for the exponent-one case. Conjecture 5 is an algebraically equivalent separately numbered formulation.",
+          "source_statement": "ArXiv:2606.12484v1, §2 Conjecture 6, PDF page 4, with the definitions of φ, ψ and σ in §1 on PDF pages 1–2."
+        },
+        "dependencies": "The frozen proposition imports Mathlib for natural arithmetic functions, prime factor products, casts, real arithmetic and natural exponentiation. It has no proof dependency on the TrureTuring resolution.",
+        "domains": "The allowed integer intervals n ≥ 2 and k ≥ 1 identify with the corresponding subsets of ℕ. The functions first take natural values. The inequality uses their real casts and real powers with natural exponents.",
+        "evidence": {
+          "audit_sha256": "e5714f9075194a5c09e587c2d525b120cd6c8116508dcc1a2dee89479759f651",
+          "owner_pull_request": 1,
+          "proposal_sha256": "477176bfdea2d345605b493e4d240043bf38a4de11263edad44b619dd72ce37c"
+        },
+        "nonvacuity": "For n ≥ 2 the totient counts at least 1, every factor in the prime factor formula for ψ is positive, and σ includes the divisor 1. Thus all three powered values and their pairwise sums are positive. Since N ≥ 2, N − 1 and N² − 1 are positive, giving a positive right denominator. At n = 2 and k = 1, (φ, ψ, σ) = (1, 3, 3) and both sides equal 2.",
+        "preparer": "site-publication-0c8b3f6ff73941d302f8da224c4ab424d20e6faa",
+        "reviewer": "site-review-QpbeM3RI3hizceu3gaMfgklIxqXH08qpA8giwamJSYk",
+        "source_sha256": "d2488de55a4a2a407d446b5863b1db253f0db52fad49291d2bcd0cb2fdfadce9",
+        "target_digest": "388cfb41b45a7052fbc0f4b5cc3a05e06e93dac46047a7b1161f06385b184d10"
+      },
       "source": {
         "authors": [
           "S. I. Dimitrov"
@@ -34,7 +58,7 @@
         "revision": "0c8b3f6ff73941d302f8da224c4ab424d20e6faa",
         "sha256": "d2488de55a4a2a407d446b5863b1db253f0db52fad49291d2bcd0cb2fdfadce9"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "388cfb41b45a7052fbc0f4b5cc3a05e06e93dac46047a7b1161f06385b184d10"
     }
   }

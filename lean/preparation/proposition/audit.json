@@ -1,0 +1,97 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "The target includes n = 2 and k = 1. It excludes n = 0, n = 1 and k = 0 exactly as the source does. Prime powers and composite n are included without an additional condition.",
+      "clause": "quantifiers",
+      "conclusion": "For each such pair the remaining body states the entire lower-bound inequality.",
+      "definitions": "The integer-to-natural correspondence on both indicated ranges preserves their numerical values and the later real casts.",
+      "dependencies": "Lean's natural ordering expresses the two inclusive bounds, and the target body is a proposition.",
+      "hypotheses": "The two bounds are encoded as successive implications with 2 ≤ n and 1 ≤ k. Every pair satisfying both is tested.",
+      "nonvacuity": "The pair n = 2, k = 1 satisfies both antecedents and yields equality 2 on both sides.",
+      "quantifiers": "The paper writes “For every integers k ≥ 1 and n ≥ 2, we have”. The order of the two universal quantifiers changes and their ranges are independent.",
+      "scope_and_credit": "S. I. Dimitrov states Conjecture 6 in section 2 of arXiv:2606.12484v1 as a lower bound for every allowed n and k. The paper's Theorem 4 is its k = 1 case.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At n = 2, Nat.totient n = 1. For all allowed primes p it is p − 1, and composite n remains in range.",
+      "clause": "totient",
+      "conclusion": "The real cast of the coprime count supplies φ(n) in both product numerators and the denominator terms.",
+      "definitions": "Section 1 says φ(n) “represents the number of integers up to n that are relatively prime to n.” Nat.totient counts the coprime residues in range n. For n ≥ 2 both endpoints 0 and n are non-coprime, so these counts agree.",
+      "dependencies": "Mathlib's Nat.totient and ℕ-to-ℝ cast perform these two steps.",
+      "hypotheses": "The source bound n ≥ 2 ensures the endpoint argument and the positive count.",
+      "nonvacuity": "The residue 1 is in range and is coprime to every n ≥ 2.",
+      "quantifiers": "The value is formed for every allowed n and subsequently raised to every allowed k.",
+      "scope_and_credit": "Dimitrov defines Euler's totient in section 1 and uses the same φ throughout Conjecture 6.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "For n = 2 the quotient is 1 and ψ(2) = 3. If n = p^e for a prime p and e ≥ 1 then the quotient is p^(e−1).",
+      "clause": "dedekind-psi",
+      "conclusion": "The cast b is exactly the source ψ(n), giving ψ(n)^k in the three ratios.",
+      "definitions": "Section 1 gives \\psi(n)=\\prod_{i=1}^{k}p_{i}^{a_{i}-1}(p_{i}+1) in the notation for prime factorization. The product of the distinct primes divides n, and the exact quotient is the product of p_i^(a_i−1), giving the same ψ after multiplying by the product of p_i+1.",
+      "dependencies": "Mathlib's Nat.primeFactors provides a finset of distinct primes and Nat division is exact for this divisor.",
+      "hypotheses": "n ≥ 2 ensures n is positive and its factorization uses positive prime powers, so the radical is nonzero and the natural quotient is exact.",
+      "nonvacuity": "Both the exact quotient and every p+1 are positive, so ψ and its power are positive for every admissible n.",
+      "quantifiers": "The product runs once over each distinct prime divisor of each admissible n, and ψ(n) is formed before applying k.",
+      "scope_and_credit": "The multiplicative Dedekind ψ formula is Dimitrov's section 1 definition. The product-quotient Lean expression gives its value for the entire source range.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At n = 2 the divisors are 1 and 2 and their sum is 3. All positive powers of primes and composite arguments are included.",
+      "clause": "divisor-sum",
+      "conclusion": "The outer k is applied later to the complete real divisor sum, yielding the required σ(n)^k.",
+      "definitions": "Section 1 reads “Finally, let σ(n) denote the sum-of-divisors function.” Mathlib sigma_apply gives the sum of d^1 over n.divisors. The prime-power geometric sums multiply to the displayed source product by unique factorization.",
+      "dependencies": "Mathlib's ArithmeticFunction.sigma 1 specifies the sum of the positive divisors for n ≥ 2.",
+      "hypotheses": "n is positive throughout, so the natural divisor finset represents exactly the positive divisors.",
+      "nonvacuity": "The divisor 1 contributes 1, making c^k positive and the denominators involving it defined.",
+      "quantifiers": "The function applies to each admissible n. Its parameter 1 specifies the sum of first powers of divisors.",
+      "scope_and_credit": "Dimitrov uses the section 1 divisor sum in all three fractions of Conjecture 6.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At k = 1 each powered variable equals the underlying positive arithmetic function value. The source's Theorem 4 gives the resulting special case.",
+      "clause": "casts-and-powers",
+      "conclusion": "Every powered factor in each numerator and denominator uses the same base and exponent as the source.",
+      "definitions": "The paper writes φ^k(n), ψ^k(n) and σ^k(n) as pointwise powers. Lean names those real powers x, y and z. The real cast N supplies the argument on the right.",
+      "dependencies": "Mathlib provides real natural powers and the natural-number-to-real coercions.",
+      "hypotheses": "The source's two lower bounds suffice for the casts and powers. The prior arithmetic function definitions supply positive bases.",
+      "nonvacuity": "Positive a, b and c give positive x, y and z for every allowed k, so their pairwise sums are also positive.",
+      "quantifiers": "The common natural exponent k ranges over every k ≥ 1 and is used on all three function values.",
+      "scope_and_credit": "The pointwise powers occur in Dimitrov's full Conjecture 6, with the exponent-one case established separately in Theorem 4.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "For n = 2, k = 1, the three ratios are 1/4, 1/4 and 3/2, respectively.",
+      "clause": "three-fractions",
+      "conclusion": "The three Lean summands have precisely the source's numerator pairs and full parenthesized denominators, all added on the left.",
+      "definitions": "The source's ordered numerator pairs are φ^kψ^k, φ^kσ^k and ψ^kσ^k. Each is divided by the remaining powered value multiplied by the sum of the numerator's two powered values.",
+      "dependencies": "The variables have type ℝ, fixing multiplication, sums and divisions in all three fractions.",
+      "hypotheses": "For every admissible n and k, x, y, z and x+y, x+z, y+z are positive.",
+      "nonvacuity": "The three denominator products are all strictly positive on the full range, so they agree with ordinary real division.",
+      "quantifiers": "Each term is evaluated at the same arbitrary admissible pair (n,k).",
+      "scope_and_credit": "This is the entire left side of Dimitrov's Conjecture 6, in the order given in its display.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At k = 1 the numerator is 2(3N²−3N+2) and the denominator is 4N(N−1), giving Theorem 4. At n = 2, k = 1 the bound is 2.",
+      "clause": "lower-bound",
+      "conclusion": "The symbol ≥ preserves the source direction and allows equality. The factor 2 multiplies the whole denominator sum.",
+      "definitions": "The three numerator bases are N−1, N²−1 and N+1 with exponents 2k, k and 2k and coefficients 4, 1 and 1. The denominator is 2 times the sum of the first two powered bases.",
+      "dependencies": "Lean uses real bases and fractions with natural exponents k and 2 * k.",
+      "hypotheses": "The bound N ≥ 2 ensures the denominator is positive and that the casts and real subtractions evaluate the source bases.",
+      "nonvacuity": "Both N−1 and N²−1 are positive for n ≥ 2, so the sum of their powers and its double are positive.",
+      "quantifiers": "The bound is checked pointwise for every allowed n and k with the same paired values as on the left.",
+      "scope_and_credit": "The quotient with the 4, 1, 1 numerator and the outer factor 2 in the denominator is the one in Dimitrov's Conjecture 6.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "477176bfdea2d345605b493e4d240043bf38a4de11263edad44b619dd72ce37c",
+  "repository": "lean4human/L4H-20261207-221940-A1EA-DimitrovCyclicProductRatiosConjecture6",
+  "reviewer_operation": "site-review-QpbeM3RI3hizceu3gaMfgklIxqXH08qpA8giwamJSYk",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "I checked the fixed arXiv:2606.12484v1 HTML and PDF. In §2, Conjecture 6 on PDF page 4 opens “For every integers k ≥ 1 and n ≥ 2, we have”. The HTML mathematical text for the whole display is \\frac{\\varphi^{k}(n)\\psi^{k}(n)}{\\sigma^{k}(n)\\big(\\varphi^{k}(n)+\\psi^{k}(n)\\big)}+\\frac{\\varphi^{k}(n)\\sigma^{k}(n)}{\\psi^{k}(n)\\big(\\varphi^{k}(n)+\\sigma^{k}(n)\\big)}+\\frac{\\psi^{k}(n)\\sigma^{k}(n)}{\\varphi^{k}(n)\\big(\\psi^{k}(n)+\\sigma^{k}(n)\\big)}\\geq\\frac{4(n-1)^{2k}+(n^{2}-1)^{k}+(n+1)^{2k}}{2\\big((n-1)^{2k}+(n^{2}-1)^{k}\\big)}. The §1 definitions, inclusive domains, pointwise powers, three fractions and entire real lower bound are represented by the anchored clauses. Theorem 4 covers k = 1. The separately numbered Conjecture 5 expresses the same inequality after applying t ↦ 6 + 2t to both sides. No additional source hypothesis or assertion occurs in Conjecture 6.",
+  "source_digest": "d2488de55a4a2a407d446b5863b1db253f0db52fad49291d2bcd0cb2fdfadce9",
+  "target_id": "proposition"
+}

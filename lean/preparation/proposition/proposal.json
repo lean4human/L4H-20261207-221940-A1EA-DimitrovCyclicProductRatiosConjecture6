@@ -1,0 +1,111 @@
+{
+  "clauses": [
+    {
+      "excerpt": "For every pair of integers n ≥ 2 and k ≥ 1",
+      "id": "quantifiers",
+      "lean_fragment": "∀ n : ℕ, 2 ≤ n → ∀ k : ℕ, 1 ≤ k →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "φ is Euler’s totient",
+      "id": "totient",
+      "lean_fragment": "let a : ℝ := Nat.totient n",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "ψ is Dedekind’s function ψ(n) = (n / ∏_{p|n} p) ∏_{p|n}(p+1) over distinct prime divisors p",
+      "id": "dedekind-psi",
+      "lean_fragment": "let psi : ℕ := n / n.primeFactors.prod (fun p => p) * n.primeFactors.prod (fun p => p + 1)\n  let a : ℝ := Nat.totient n\n  let b : ℝ := psi",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "σ is the sum of the positive divisors",
+      "id": "divisor-sum",
+      "lean_fragment": "let c : ℝ := ArithmeticFunction.sigma 1 n",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Let x = a^k, y = b^k, and z = c^k.",
+      "id": "casts-and-powers",
+      "lean_fragment": "let N : ℝ := n\n  let x : ℝ := a ^ k\n  let y : ℝ := b ^ k\n  let z : ℝ := c ^ k",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "x · y / (z · (x + y)) + x · z / (y · (x + z)) + y · z / (x · (y + z))",
+      "id": "three-fractions",
+      "lean_fragment": "x * y / (z * (x + y)) + x * z / (y * (x + z)) + y * z / (x * (y + z))",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "≥ (4 · (n - 1)^(2 · k) + (n^2 - 1)^k + (n + 1)^(2 · k)) / (2 · ((n - 1)^(2 · k) + (n^2 - 1)^k)).",
+      "id": "lower-bound",
+      "lean_fragment": "≥\n    (4 * (N - 1) ^ (2 * k) + (N ^ 2 - 1) ^ k + (N + 1) ^ (2 * k)) / (2 * ((N - 1) ^ (2 * k) + (N ^ 2 - 1) ^ k))",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-0c8b3f6ff73941d302f8da224c4ab424d20e6faa",
+  "reading": {
+    "en": {
+      "contribution": "The fixed proposition translates the complete Conjecture 6, with the arithmetic functions evaluated at n, their powers taken pointwise, and all four quotients formed over ℝ.",
+      "credit": "S. I. Dimitrov proposed the conjecture in arXiv:2606.12484v1 and proved its k = 1 case in Theorem 4. The full Lean result is TrureTuring's DimitrovLowerBoundC6.result, using DimitrovLowerBoundsC4C5.result5 and its cited analytic inequality from Michael Mazur's development with substantive OpenAI Codex generation.",
+      "motivation": "Dimitrov's lower bound asks how the three pair-product ratios of the powered arithmetic functions behave uniformly for every n ≥ 2 and every exponent k ≥ 1.",
+      "statement": "For every pair of integers n ≥ 2 and k ≥ 1, set a = φ(n), b = ψ(n), and c = σ(n). Let x = a^k, y = b^k, and z = c^k. Then x · y / (z · (x + y)) + x · z / (y · (x + z)) + y · z / (x · (y + z)) ≥ (4 · (n - 1)^(2 · k) + (n^2 - 1)^k + (n + 1)^(2 · k)) / (2 · ((n - 1)^(2 · k) + (n^2 - 1)^k)).",
+      "title": "Dimitrov’s Conjecture 6 on cyclic ratios of products of powered arithmetic functions"
+    },
+    "zh": {
+      "contribution": "冻结的 Lean 命题保留猜想 6 的完整量词、三个分式及右端下界。函数先在 n 处求值，再取 k 次幂，不等式在实数中计算。",
+      "credit": "S. I. Dimitrov 在 arXiv:2606.12484v1 提出该猜想，并在定理 4 证明 k = 1 的情形。TrureTuring 的 DimitrovLowerBoundC6.result 通过 DimitrovLowerBoundsC4C5.result5 证明全部情形，后者使用源自 Michael Mazur 主持且有 OpenAI Codex 实质生成贡献的解析不等式。",
+      "motivation": "Dimitrov 的猜想考察任意整数 n ≥ 2 和 k ≥ 1 时，由三种算术函数值的幂构成的三个乘积比值之和的统一下界。",
+      "statement": "对任意整数 n ≥ 2、k ≥ 1，令 a = φ(n)、b = ψ(n)、c = σ(n)。取 x = a^k、y = b^k、z = c^k。 则 x · y / (z · (x + y)) + x · z / (y · (x + z)) + y · z / (x · (y + z)) ≥ (4 · (n - 1)^(2 · k) + (n^2 - 1)^k + (n + 1)^(2 · k)) / (2 · ((n - 1)^(2 · k) + (n^2 - 1)^k))。",
+      "title": "Dimitrov 关于三种算术函数幂乘积的循环比值的猜想 6"
+    }
+  },
+  "repository": "lean4human/L4H-20261207-221940-A1EA-DimitrovCyclicProductRatiosConjecture6",
+  "review_scope": {
+    "boundary_cases": "The target includes n = 2 and k = 1. It excludes n = 0, n = 1 and k = 0 exactly as the source does. Prime powers and composite n are included without an additional condition.",
+    "correspondence": {
+      "conclusion": "The three fractions retain their source numerators and complementary powered denominators. The lower bound keeps the coefficients 4, 1, 1 and denominator 2 times the sum of the two indicated powers.",
+      "correspondence": "Replacing the repeated function values by x, y and z and the real input by N gives the displayed source inequality term for term.",
+      "definitions": "Nat.totient counts coprime residues. The exact prime-radical quotient in the ψ definition recovers p_i^(a_i−1), and ArithmeticFunction.sigma 1 adds positive divisors. The three real casts are raised pointwise to k.",
+      "hypotheses": "Every integer n ≥ 2 and integer k ≥ 1 corresponds to one pair of natural numbers satisfying the two Lean antecedents, with the same values.",
+      "reviewer": "site-review-QpbeM3RI3hizceu3gaMfgklIxqXH08qpA8giwamJSYk",
+      "scope": "The registration covers the complete Conjecture 6 for all n ≥ 2 and k ≥ 1, with Theorem 4 cited for the exponent-one case. Conjecture 5 is an algebraically equivalent separately numbered formulation.",
+      "source_statement": "ArXiv:2606.12484v1, §2 Conjecture 6, PDF page 4, with the definitions of φ, ψ and σ in §1 on PDF pages 1–2."
+    },
+    "dependencies": "The frozen proposition imports Mathlib for natural arithmetic functions, prime factor products, casts, real arithmetic and natural exponentiation. It has no proof dependency on the TrureTuring resolution.",
+    "domains": "The allowed integer intervals n ≥ 2 and k ≥ 1 identify with the corresponding subsets of ℕ. The functions first take natural values. The inequality uses their real casts and real powers with natural exponents.",
+    "nonvacuity": "For n ≥ 2 the totient counts at least 1, every factor in the prime factor formula for ψ is positive, and σ includes the divisor 1. Thus all three powered values and their pairwise sums are positive. Since N ≥ 2, N − 1 and N² − 1 are positive, giving a positive right denominator. At n = 2 and k = 1, (φ, ψ, σ) = (1, 3, 3) and both sides equal 2.",
+    "preparer": "site-publication-0c8b3f6ff73941d302f8da224c4ab424d20e6faa",
+    "reviewer": "site-review-QpbeM3RI3hizceu3gaMfgklIxqXH08qpA8giwamJSYk",
+    "source_sha256": "d2488de55a4a2a407d446b5863b1db253f0db52fad49291d2bcd0cb2fdfadce9",
+    "target_digest": "388cfb41b45a7052fbc0f4b5cc3a05e06e93dac46047a7b1161f06385b184d10"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "S. I. Dimitrov"
+    ],
+    "locator": "arXiv:2606.12484v1, §2, Conjecture 6.",
+    "path": "README.md",
+    "prior_credit": "S. I. Dimitrov proposed Conjecture 6. Theorem 4 gives k = 1 after simplifying the right-hand side. TrureTuring’s DimitrovLowerBoundC6.result proves the full range of the original conjecture. Its proof uses the three-term ratio inequality from the Apache-2.0 development directed by Michael Mazur with substantive OpenAI Codex generation.",
+    "revision": "0c8b3f6ff73941d302f8da224c4ab424d20e6faa",
+    "sha256": "d2488de55a4a2a407d446b5863b1db253f0db52fad49291d2bcd0cb2fdfadce9"
+  },
+  "source_digest": "d2488de55a4a2a407d446b5863b1db253f0db52fad49291d2bcd0cb2fdfadce9",
+  "sources": {
+    "README.md": {
+      "sha256": "d2488de55a4a2a407d446b5863b1db253f0db52fad49291d2bcd0cb2fdfadce9"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\ndef wishpool_target_prop : Prop := (\n∀ n : ℕ, 2 ≤ n → ∀ k : ℕ, 1 ≤ k →\n  let psi : ℕ := n / n.primeFactors.prod (fun p => p) * n.primeFactors.prod (fun p => p + 1)\n  let a : ℝ := Nat.totient n\n  let b : ℝ := psi\n  let c : ℝ := ArithmeticFunction.sigma 1 n\n  let N : ℝ := n\n  let x : ℝ := a ^ k\n  let y : ℝ := b ^ k\n  let z : ℝ := c ^ k\n  x * y / (z * (x + y)) + x * z / (y * (x + z)) + y * z / (x * (y + z)) ≥\n    (4 * (N - 1) ^ (2 * k) + (N ^ 2 - 1) ^ k + (N + 1) ^ (2 * k)) / (2 * ((N - 1) ^ (2 * k) + (N ^ 2 - 1) ^ k))\n)\n",
+    "state": "preparing",
+    "target_digest": "388cfb41b45a7052fbc0f4b5cc3a05e06e93dac46047a7b1161f06385b184d10"
+  },
+  "target_id": "proposition"
+}
